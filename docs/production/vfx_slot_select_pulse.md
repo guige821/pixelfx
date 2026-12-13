@@ -54,9 +54,9 @@ Each entry must include observed issue, code change, before/after render evidenc
 
 ## Validation and export
 
-- PixelFX `node tools/check.mjs ui/slot-select-pulse`: PASSED in export workflow run [49149922555](https://github.com/guige821/pixelfx/actions/runs/49149922555).
+- PixelFX `node tools/check.mjs ui/slot-select-pulse`: PASSED in export workflow run [49150042101](https://github.com/guige821/pixelfx/actions/runs/49150042101).
 - Official PixelFX `node tools/render.mjs ui/slot-select-pulse --sheet --gif --out artifacts`: PASSED.
-- Official package artifact: `pixelfx-render-8`, artifact ID `16690269382`, run [49149922555](https://github.com/guige821/pixelfx/actions/runs/49149922555). Contains `slot-select-pulse.png`, `slot-select-pulse.json`, `contact.png`, `anim.gif` and `manifest.json`; manifest records 36 frames, 64×64 frame size, 30 fps, loop=true, 6 columns and pivot [32,32].
+- Official package artifact: `pixelfx-render-8`, artifact ID `16691581347`, run [49150042101](https://github.com/guige821/pixelfx/actions/runs/49150042101). Contains `slot-select-pulse.png`, `slot-select-pulse.json`, `contact.png`, `anim.gif` and `manifest.json`; manifest records 36 frames, 64×64 frame size, 30 fps, loop=true, 6 columns and pivot [32,32].
 - Visual contact sheet and transparent sprite sheet: inspected. The first refinement improved scan continuity; two required visual review rounds remain.
 - Global repository-wide `pixelfx-check`: the latest full check was cancelled by a subsequent branch update; the effect-specific check in the export workflow passed. A fresh full check is still required.
 - Godot import and real M4 acceptance: BLOCKED.
