@@ -55,10 +55,10 @@ export function draw(p, t, o) {
   const side = Math.floor(perimeter) % 4;
   const u = ease.inOutSine(perimeter - Math.floor(perimeter));
   let px = 0, py = 0;
-  if (side === 0) [px, py] = [-14 + 28 * u, -18];
-  else if (side === 1) [px, py] = [22, -12 + 24 * u];
-  else if (side === 2) [px, py] = [14 - 28 * u, 18];
-  else [px, py] = [-22, 12 - 24 * u];
+  if (side === 0) [px, py] = [-22 + 44 * u, -18];
+  else if (side === 1) [px, py] = [22, -18 + 36 * u];
+  else if (side === 2) [px, py] = [22 - 44 * u, 18];
+  else [px, py] = [-22, 18 - 36 * u];
   p.glow(px, py, 7, C[4], 0.38 + 0.18 * hot);
   p.circle(px, py, 1.6, C[6]);
 
