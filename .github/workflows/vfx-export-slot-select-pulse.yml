@@ -1,0 +1,32 @@
+name: Export slot selection pulse
+
+on:
+  push:
+    branches:
+      - vfx/vfx_slot_select_pulse
+    paths:
+      - "src/fx/ui/slot-select-pulse.js"
+      - ".github/workflows/vfx-export-slot-select-pulse.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate effect
+        run: node tools/check.mjs ui/slot-select-pulse
+      - name: Render final sheet and previews
+        run: node tools/render.mjs ui/slot-select-pulse --sheet --gif --zoom 4 --out /tmp/vfx-export
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vfx-slot-select-pulse-export
+          path: /tmp/vfx-export/ui/slot-select-pulse/
+          if-no-files-found: error
+          retention-days: 7
