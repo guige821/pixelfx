@@ -1,0 +1,89 @@
+name: PixelFX render and export
+
+on:
+  pull_request:
+    paths:
+      - "src/fx/**"
+      - "src/core/**"
+      - "tools/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/pixelfx-render-export.yml"
+  workflow_dispatch:
+    inputs:
+      effect_id:
+        description: PixelFX effect ID (category/name)
+        required: true
+        default: ui/slot-select-pulse
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pixelfx-export-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render-export:
+    name: Validate, render and upload effect package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EFFECT_ID: ${{ inputs.effect_id || 'ui/slot-select-pulse' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate selected effect
+        run: node tools/check.mjs "$EFFECT_ID"
+
+      - name: Render official PNG, JSON and animated preview
+        run: |
+          mkdir -p artifacts
+          node tools/render.mjs "$EFFECT_ID" --sheet --gif --out artifacts
+
+      - name: Write export manifest
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+          const effectId = process.env.EFFECT_ID;
+          const base = `artifacts/${effectId}`;
+          const name = effectId.split('/').at(-1);
+          const jsonPath = `${base}/${name}.json`;
+          if (!existsSync(`${base}/${name}.png`) || !existsSync(jsonPath) || !existsSync(`${base}/contact.png`)) {
+            throw new Error('Official renderer did not produce the required PNG, JSON and contact sheet.');
+          }
+          const metadata = JSON.parse(readFileSync(jsonPath, 'utf8'));
+          const manifest = {
+            effect_id: effectId,
+            source_commit: process.env.GITHUB_SHA,
+            generated_by: 'tools/render.mjs',
+            generated_at: new Date().toISOString(),
+            files: {
+              sprite_sheet: `${name}.png`,
+              aseprite_json: `${name}.json`,
+              contact_sheet: 'contact.png',
+              animated_preview: existsSync(`${base}/anim.gif`) ? 'anim.gif' : null
+            },
+            metadata: metadata.meta?.pixelfx ?? {}
+          };
+          writeFileSync(`${base}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
+          NODE
+
+      - name: Upload official render package
+        uses: actions/upload-artifact@v4
+        with:
+          name: pixelfx-render-${{ github.run_number }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
