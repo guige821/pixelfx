@@ -20,3 +20,5 @@ When a task explicitly targets BQG Godot:
 
 ## Shared contract changes
 The BQG Contract is mirrored in `guige821/BQGGodot/godot/docs/VFX_CONTRACT.md`. Any contract change must update both copies in one coordinated change, keep them byte-identical, and record the version change.
+
+- BQG-targeted work uses `docs/AGENT_AUTOMATION.md` with `docs/PRODUCTION_PIPELINE.md`: run all deterministic production/check/export/package steps autonomously; the three effective refinement rounds are not three human approval gates. Ask only for missing gameplay semantics, unresolved visual direction, Contract changes, or exhausted retries.
