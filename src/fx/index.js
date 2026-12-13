@@ -154,6 +154,7 @@ import * as shadow_curse from "./shadow/curse.js";
 import * as shadow_dark_explosion from "./shadow/dark-explosion.js";
 import * as shadow_eclipse from "./shadow/eclipse.js";
 import * as shadow_grasping_hands from "./shadow/grasping-hands.js";
+import * as shadow_gravity_field from "./shadow/gravity-field.js";
 import * as shadow_hex_sigil from "./shadow/hex-sigil.js";
 import * as shadow_life_steal from "./shadow/life-steal.js";
 import * as shadow_necro_skulls from "./shadow/necro-skulls.js";
@@ -402,6 +403,7 @@ export const effects = {
   "shadow/dark-explosion": shadow_dark_explosion,
   "shadow/eclipse": shadow_eclipse,
   "shadow/grasping-hands": shadow_grasping_hands,
+  "shadow/gravity-field": shadow_gravity_field,
   "shadow/hex-sigil": shadow_hex_sigil,
   "shadow/life-steal": shadow_life_steal,
   "shadow/necro-skulls": shadow_necro_skulls,
