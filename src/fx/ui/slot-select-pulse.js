@@ -51,6 +51,7 @@ export function draw(p, t, o) {
 
   // A single luminous scan point travels the perimeter; its position is periodic at
   // t = 0 and t = duration, avoiding a loop seam.
+  // The four eased segments meet exactly at each corner, so the scan has no positional jumps.
   const perimeter = scan * 4;
   const side = Math.floor(perimeter) % 4;
   const u = ease.inOutSine(perimeter - Math.floor(perimeter));
