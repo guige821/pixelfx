@@ -1,4 +1,4 @@
-import { fit, TAU, clamp, ease, smooth } from "../../core/index.js";
+import { fit, TAU, ease, smooth } from "../../core/index.js";
 
 export const meta = {
   name: "Slot select pulse",
@@ -12,7 +12,6 @@ export const meta = {
   bg: "dark",
   options: {
     palette: ["#12313B", "#176477", "#168FA5", "#22D3EE", "#8BEAF5", "#DDFBFF", "#FFFFFF"],
-    seed: 7,
   },
 };
 
