@@ -9,7 +9,7 @@
 
 ## BQG target profile
 When a task explicitly targets BQG Godot:
-1. Read `docs/BQG_WORKFLOW.md` and `docs/VFX_CONTRACT.md`.
+1. Read `docs/BQG_WORKFLOW.md`, `docs/PRODUCTION_PIPELINE.md`, and `docs/VFX_CONTRACT.md`; follow the linked BQG delivery and scene-integration specifications.
 2. Use the exact BQG requirement ID and brief supplied by the task owner; do not infer gameplay rules from an effect name.
 3. Deliver transparent PNG sprite sheets plus the actual Aseprite-style JSON metadata. Do not claim to produce Godot `.tscn`/`.tres` files.
 4. Distinguish bake-time options from host-side runtime controls. A baked sheet cannot continuously change its internal pixels, particle count, palette, or choreography.
