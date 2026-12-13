@@ -2,11 +2,16 @@
 
 This file is the PixelFX-side execution instruction for producing effects for `guige821/BQGGodot`. The shared hand-off contract is [VFX_CONTRACT.md](VFX_CONTRACT.md). Detailed production gates and review records are defined in [PRODUCTION_PIPELINE.md](PRODUCTION_PIPELINE.md).
 
+The BQG-side receiving and integration standards are:
+- [VFX_ASSET_DELIVERY_SPEC.md](https://github.com/guige821/BQGGodot/blob/docs/pixelfx-vfx-integration/godot/docs/VFX_ASSET_DELIVERY_SPEC.md)
+- [VFX_SCENE_INTEGRATION_SPEC.md](https://github.com/guige821/BQGGodot/blob/docs/pixelfx-vfx-integration/godot/docs/VFX_SCENE_INTEGRATION_SPEC.md)
+- [PIXELFX_INTEGRATION_WORKFLOW.md](https://github.com/guige821/BQGGodot/blob/docs/pixelfx-vfx-integration/godot/docs/PIXELFX_INTEGRATION_WORKFLOW.md)
+
 ## 1. Role and boundary
 
-PixelFX owns effect source authoring, visual iteration, automated source checks, and export of transparent PNG sprite sheets plus Aseprite-style JSON metadata. BQG owns gameplay semantics, Godot import/runtime adaptation, anchors, game-time scheduling, pooling, and in-game acceptance.
+PixelFX owns effect source authoring, visual iteration, automated source checks, and export of transparent PNG sprite sheets plus Aseprite-style JSON metadata. BQG owns gameplay semantics, Godot import/runtime adaptation, anchors, game-time scheduling, pooling, scene construction, and in-game acceptance.
 
-Do not generate or edit BQG gameplay code, Godot scenes/resources, physics, score logic, or game event timing. An exported PNG is not yet integrated into BQG.
+Do not generate or edit BQG gameplay code, Godot scenes/resources, physics, score logic, or game event timing. An exported PNG is not yet integrated into BQG. PixelFX handoff ends at `PIXELFX_READY`; BQG alone can declare integration and game acceptance states.
 
 ## 2. Required production sequence
 
@@ -21,7 +26,7 @@ Every BQG-targeted effect follows `docs/PRODUCTION_PIPELINE.md`:
 7. **Automated check** — run `node tools/check.mjs <effect-id>`; fix all FAILs and review every warning. A passing exit code does not replace visual review.
 8. **Final export** — run `node tools/render.mjs <effect-id> --sheet`; verify PNG and JSON against source metadata.
 9. **Package & handoff** — include manifest, README, requirement IDs, source revision, effect/contract versions, export facts, bake-time options, supported runtime controls, and known limitations.
-10. **Ready gate** — mark `PIXELFX_READY` only when the production pipeline checklist passes. BQG separately owns `BQG_ACCEPTED`.
+10. **Ready gate** — mark `PIXELFX_READY` only when the production pipeline and BQG delivery package checklist pass. BQG separately owns Godot integration and `ACCEPTED`.
 
 ## 3. BQG-specific asset constraints
 
@@ -43,17 +48,20 @@ node tools/render.mjs <category>/<name> --sheet
 
 Verify transparent PNG, frame layout, JSON validity, fps, loop, frame size, columns, and pivot. Pivot is the authored origin, not automatically the image center.
 
-Recommended package:
+Recommended package (use the stable effect_id as every file's basename):
 
 ```text
 <effect_id>/
-  <effect-name>.png
-  <effect-name>.json
-  manifest.json
+  <effect_id>.png
+  <effect_id>.json
+  <effect_id>.manifest.json
   README.md
+  production-record.md
 ```
 
-The manifest must conform to [VFX_CONTRACT.md](VFX_CONTRACT.md). Do not include rejected drafts or unrelated preview output unless requested.
+The manifest must conform to [VFX_CONTRACT.md](VFX_CONTRACT.md) and the BQG [delivery specification](https://github.com/guige821/BQGGodot/blob/docs/pixelfx-vfx-integration/godot/docs/VFX_ASSET_DELIVERY_SPEC.md). The production record must preserve the Brief, reuse decision, three effective refinement rounds, automated Check output, preview evidence, source path/commit, and final export facts. Do not include rejected drafts or unrelated preview output unless requested.
+
+BQG receives the package and creates Godot Resources, `.tres`, `.tscn`, and runtime integration on its own side. Do not add engine-specific files to the PixelFX package.
 
 ## 5. Shared contract changes
 
