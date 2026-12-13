@@ -2,7 +2,7 @@ import { fit, TAU, ease, smooth } from "../../core/index.js";
 
 export const meta = {
   name: "Slot select pulse",
-  desc: "A precise four-corner targeting frame with a quiet perimeter scan and a breathing cyan-gold edge, marking the currently eligible peg slot without obscuring the peg.",
+  desc: "A precise four-corner targeting frame with a quiet perimeter scan and a breathing frost-cyan edge, marking the currently eligible peg slot without obscuring the peg.",
   tags: ["ui", "shop", "selection", "target", "peg", "loop"],
   size: [64, 64],
   origin: [32, 32],
