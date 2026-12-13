@@ -4,7 +4,7 @@
 - Follow `docs/AUTHORING.md` as the authoring contract and `skills/pixelfx/SKILL.md` as the task workflow.
 - Prefer existing effects and shared toolkit primitives before creating new source files.
 - Keep effects deterministic; use seeded RNG and never `Math.random()` or `Date` in effect logic.
-- Render, inspect motion, refine at least three rounds, and run `node tools/check.mjs <effect-id>` before delivery.
+- For BQG-targeted effects, follow `docs/PRODUCTION_PIPELINE.md` end-to-end: Brief → reuse → design lock → draft → render/inspect → three effective refinement rounds → check → final export → package → handoff. Record each review round; a passing automated check is not visual approval.
 - Do not commit generated preview records or unrelated output unless requested.
 
 ## BQG target profile
