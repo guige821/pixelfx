@@ -66,3 +66,12 @@ BQG receives the package and creates Godot Resources, `.tres`, `.tscn`, and runt
 ## 5. Shared contract changes
 
 If a requirement needs a field or runtime capability not covered by the current Contract, propose the smallest necessary change. Do not redefine the Contract unilaterally. Update both repository copies in a coordinated change and increment the version when required.
+
+
+## 6. Branch and merge policy
+
+Run the entire PixelFX production pipeline on a dedicated branch per effect, normally `vfx/<effect_id>`, created from the latest `main`. Do not author or iterate BQG-targeted effects directly on `main`.
+
+The branch is the production workspace: keep source edits, drafts needed for iteration, renders/previews, refinement evidence, checks, final export, and package validation there. Open a delivery PR only after `PIXELFX_READY`.
+
+The delivery PR should contain only the effect's maintainable source, final PNG/JSON/manifest/README/production record, and strictly necessary catalog/index updates. Exclude rejected drafts, temporary renders, unrelated refactors, workflow/tooling changes, and general documentation changes. Split those into separate PRs. Review the changed-file list against the effect ID before merge. BQG Godot integration remains a separate BQG-side branch and PR; PixelFX does not merge Godot scenes or runtime code.
