@@ -1,0 +1,42 @@
+name: PixelFX checks
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "tools/**"
+      - "package.json"
+      - ".github/workflows/pixelfx-check.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "tools/**"
+      - "package.json"
+      - ".github/workflows/pixelfx-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pixelfx-check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  effect-check:
+    name: Validate all PixelFX effects
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run deterministic effect checks
+        run: node tools/check.mjs
