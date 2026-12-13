@@ -51,6 +51,11 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Install render tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
       - name: Install locked dependencies
         run: npm ci
 
@@ -70,8 +75,8 @@ jobs:
           const base = `artifacts/${effectId}`;
           const name = effectId.split('/').at(-1);
           const jsonPath = `${base}/${name}.json`;
-          if (!existsSync(`${base}/${name}.png`) || !existsSync(jsonPath) || !existsSync(`${base}/contact.png`)) {
-            throw new Error('Official renderer did not produce the required PNG, JSON and contact sheet.');
+          if (!existsSync(`${base}/${name}.png`) || !existsSync(jsonPath) || !existsSync(`${base}/contact.png`) || !existsSync(`${base}/anim.gif`)) {
+            throw new Error('Official renderer did not produce the required PNG, JSON, contact sheet and animated GIF preview.');
           }
           const metadata = JSON.parse(readFileSync(jsonPath, 'utf8'));
           const manifest = {
@@ -83,7 +88,7 @@ jobs:
               sprite_sheet: `${name}.png`,
               aseprite_json: `${name}.json`,
               contact_sheet: 'contact.png',
-              animated_preview: existsSync(`${base}/anim.gif`) ? 'anim.gif' : null
+              animated_preview: 'anim.gif'
             },
             metadata: metadata.meta?.pixelfx ?? {}
           };
