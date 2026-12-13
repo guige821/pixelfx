@@ -41,6 +41,7 @@ jobs:
     timeout-minutes: 20
     env:
       EFFECT_ID: ${{ inputs.effect_id || 'ui/slot-select-pulse' }}
+      SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -81,7 +82,8 @@ jobs:
           const metadata = JSON.parse(readFileSync(jsonPath, 'utf8'));
           const manifest = {
             effect_id: effectId,
-            source_commit: process.env.GITHUB_SHA,
+            source_commit: process.env.SOURCE_COMMIT,
+            workflow_checkout_commit: process.env.GITHUB_SHA,
             generated_by: 'tools/render.mjs',
             generated_at: new Date().toISOString(),
             files: {
