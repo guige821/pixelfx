@@ -270,7 +270,7 @@ BQG Agent 执行边界见 [AGENT_AUTOMATION.md](AGENT_AUTOMATION.md)。默认自
 
 ## 15. 分支生产与特效交付合入
 
-每个 BQG 特效默认在独立生产分支完成完整闭环，不在 `main` 上直接制作：
+PixelFX 源码生产侧每个 effect ID 默认在独立生产分支完成完整闭环；这条分支规则只约束 PixelFX 仓库，不约束 BQG 的 Godot 集成：
 
 - 从最新 `main` 创建任务分支：`vfx/<effect_id>`；一个分支只处理一个特效或一个明确绑定的特效组。
 - Brief、复用检索、设计锁定、源码实现、渲染预览、至少三轮有效精修、自动检查、最终导出、manifest/README/production record 和交付自检，全部在该分支完成。允许在分支内反复提交和保留必要的制作过程记录。
@@ -279,4 +279,4 @@ BQG Agent 执行边界见 [AGENT_AUTOMATION.md](AGENT_AUTOMATION.md)。默认自
 - 临时草稿、拒绝方案、测试输出、个人预览、无关重构、生产工具/CI 改动和通用规范变更不得混入特效交付 PR；这些内容需要时另开基础设施或文档 PR。
 - 合入前核对 PR 文件清单，确保变更范围与该 effect ID 一致。合入后更新交付状态并关闭/归档任务分支；不得将未验收分支内容直接推入 `main`。
 
-分支内完整流程通过不等于自动获准合入：`PIXELFX_READY` 是交付候选状态，Maintainer 仍需审核交付 PR。此规则只约束 PixelFX 仓库；BQG 的 Godot 集成必须在 BQG 自己的任务分支完成并单独验收、合入。
+分支内完整流程通过不等于自动获准合入：`PIXELFX_READY` 是交付候选状态，Maintainer 仍需审核交付 PR。此规则只约束 PixelFX 仓库；BQG 的 Godot 特效集成按 `BQGGodot/godot/docs/PIXELFX_INTEGRATION_WORKFLOW.md` 在 BQG `main` 直接开发并分阶段提交，真实场景验收通过后标记 `ACCEPTED`。不得为单特效创建 BQG 集成分支或 PR；不得绕过 BQG 仓库分支保护和必需 CI。
