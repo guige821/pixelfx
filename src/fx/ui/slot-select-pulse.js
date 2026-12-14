@@ -33,10 +33,14 @@ export function draw(p, t, o) {
 
   // Four crisp corner brackets form the primary selection silhouette.
   for (const [cx, cy, sx, sy] of CORNERS) {
-    const x = cx - sx * 7;
-    const y = cy - sy * 7;
+    const x = cx - sx * 8;
+    const y = cy - sy * 8;
+    // A restrained 2 px bracket gives the frame a stable silhouette after downscaling.
+    // The secondary pixel is slightly dimmer, keeping the inner edge crisp rather than bulky.
     p.line(cx, y, cx, cy, (u) => u < 0.18 ? C[6] : C[3]);
+    p.line(cx - sx, y, cx - sx, cy, C[2], 0.72);
     p.line(cx, cy, x, cy, (u) => u < 0.18 ? C[6] : C[3]);
+    p.line(cx, cy - sy, x, cy - sy, C[2], 0.72);
     p.glow(cx - sx * 2, cy - sy * 2, 5 + breath * 2, C[3], 0.14 + breath * 0.12);
     p.dot(cx - sx * 1, cy - sy * 1, C[6], 0.75 + hot * 0.25);
   }
@@ -44,10 +48,10 @@ export function draw(p, t, o) {
   // Fine rails stop short of the corners, so the frame reads as a targeting reticle,
   // not a solid box around the selected peg.
   const rail = C[1];
-  p.line(-12, -18, 12, -18, rail, 0.65);
-  p.line(-12, 18, 12, 18, rail, 0.65);
-  p.line(-22, -8, -22, 8, rail, 0.65);
-  p.line(22, -8, 22, 8, rail, 0.65);
+  p.line(-9, -18, 9, -18, rail, 0.48);
+  p.line(-9, 18, 9, 18, rail, 0.48);
+  p.line(-22, -6, -22, 6, rail, 0.48);
+  p.line(22, -6, 22, 6, rail, 0.48);
 
   // A single luminous scan point travels the perimeter; its position is periodic at
   // t = 0 and t = duration, avoiding a loop seam.
